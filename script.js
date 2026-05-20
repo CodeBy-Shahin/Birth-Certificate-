@@ -7,10 +7,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const clearBtn = document.getElementById("clearBtnForm");
     const closeBtn = document.getElementById("closeBtn");
     const downloadBtn = document.getElementById("downloadBtn");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const topNav = document.getElementById("topNav");
 
     searchForm.addEventListener("submit", (event) => {
         event.preventDefault();
         handleSearch();
+    });
+
+    menuToggle.addEventListener("click", () => {
+        const isOpen = topNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     clearBtn.addEventListener("click", () => {

@@ -77,6 +77,7 @@ a:hover {
     color: #555555;
     cursor: pointer;
     font-size: 18px;
+    display: none;
 }
 
 .top-nav {
@@ -339,18 +340,66 @@ a:hover {
 }
 
 @media (max-width: 820px) {
+    .portal-shell {
+        border: 0;
+    }
+
+    .portal-header {
+        min-height: 84px;
+        padding: 14px 18px;
+    }
+
+    .dscc-logo {
+        width: 230px;
+        max-width: calc(100vw - 86px);
+    }
+
+    .menu-toggle {
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    .top-nav:not(.is-open) {
+        display: none;
+    }
+
     .portal-layout {
         grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 18px;
     }
 
     .top-nav {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: 1fr;
         padding: 0;
+        border-bottom-width: 2px;
     }
 
     .top-nav a {
-        flex: 1 1 160px;
-        justify-content: center;
+        min-height: 40px;
+        justify-content: flex-start;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 0 18px;
+    }
+
+    .top-nav a:first-child {
+        border-left: 0;
+    }
+
+    .side-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .side-menu h2 {
+        grid-column: 1 / -1;
+    }
+
+    .side-menu a {
+        min-height: 42px;
     }
 }
 
@@ -362,32 +411,96 @@ a:hover {
 
     .portal-layout {
         padding: 14px;
+        gap: 14px;
+    }
+
+    .side-menu {
+        grid-template-columns: 1fr;
     }
 
     .verify-box {
         padding: 16px;
+        margin-bottom: 14px;
+    }
+
+    .verify-box h1 {
+        font-size: 19px;
+        line-height: 1.35;
+        margin-bottom: 14px;
     }
 
     .form-row {
         grid-template-columns: 1fr;
         gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .form-row input {
+        min-height: 42px;
+        font-size: 16px;
     }
 
     .actions,
     .record-actions {
         justify-content: stretch;
+        flex-direction: column;
     }
 
     .actions button,
     .record-actions button {
         flex: 1;
+        min-height: 42px;
+        width: 100%;
+    }
+
+    .pdf-wrapper {
+        padding: 10px;
+    }
+
+    .pdf-card h2 {
+        font-size: 16px;
+        line-height: 1.35;
     }
 
     .pdf-viewer {
-        height: 620px;
+        height: 68vh;
+        min-height: 430px;
     }
 
     .portal-footer {
         grid-template-columns: 1fr;
+        padding: 16px 14px;
+    }
+
+    .copyright {
+        padding: 10px 14px 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        font-size: 13px;
+    }
+
+    .portal-header {
+        padding: 12px;
+    }
+
+    .dscc-logo {
+        width: 190px;
+    }
+
+    .portal-layout {
+        padding: 10px;
+    }
+
+    .verify-box,
+    .pdf-wrapper {
+        border-left: 0;
+        border-right: 0;
+    }
+
+    .pdf-viewer {
+        min-height: 380px;
     }
 }
