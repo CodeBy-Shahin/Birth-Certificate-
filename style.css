@@ -377,6 +377,8 @@ a:hover {
     .portal-header {
         min-height: 84px;
         padding: 14px 18px;
+        flex-wrap: wrap;
+        gap: 0 12px;
     }
 
     .dscc-logo {
