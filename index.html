@@ -55,6 +55,11 @@
                 </form>
 
                 <div id="message" class="message" role="status"></div>
+                <noscript>
+                    <div class="message error no-script-warning">
+                        JavaScript is required to show the PDF after verification.
+                    </div>
+                </noscript>
 
                 <section id="result" class="pdf-wrapper hidden" aria-live="polite">
                     <div class="record-actions">
@@ -64,9 +69,11 @@
 
                     <div class="pdf-card">
                         <h2>জাতীয় পরিচয়পত্র তথ্য</h2>
-                        <object data="Image/PDF.pdf" type="application/pdf" class="pdf-viewer">
-                            <iframe src="Image/PDF.pdf" title="NID PDF" class="pdf-viewer"></iframe>
-                        </object>
+                        <img src="Image/Untitled%20document%20(1)-1.png" alt="Birth certificate preview" id="certificatePreview" class="certificate-preview">
+                        <p class="pdf-fallback">
+                            Need the original PDF?
+                            <a href="Image/result.pdf" id="pdfFallbackLink" target="_blank" rel="noopener">Open the PDF</a>
+                        </p>
                     </div>
                 </section>
             </section>

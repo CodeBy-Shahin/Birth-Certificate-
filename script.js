@@ -1,5 +1,6 @@
 const demoRecord = {
-    pdf: "Image/PDF.pdf"
+    pdf: "Image/result.pdf",
+    preview: "Image/Untitled document (1)-1.png"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -15,10 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
         handleSearch();
     });
 
-    menuToggle.addEventListener("click", () => {
-        const isOpen = topNav.classList.toggle("is-open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
+    if (menuToggle && topNav) {
+        menuToggle.addEventListener("click", () => {
+            const isOpen = topNav.classList.toggle("is-open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+    }
 
     clearBtn.addEventListener("click", () => {
         document.getElementById("registrationNumber").value = "";
@@ -33,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     downloadBtn.addEventListener("click", () => {
-        window.open(demoRecord.pdf, "_blank", "noopener");
+        window.open(encodeURI(demoRecord.pdf), "_blank", "noopener");
     });
 });
 
@@ -42,25 +45,28 @@ function handleSearch() {
     const birthDate = document.getElementById("birthNumber").value.trim();
 
     if (!regNum || !birthDate) {
-        showMessage("সব তথ্য পূরণ করুন", "error");
-        return;
-    }
-
-    if (!/^\d{10,17}$/.test(regNum)) {
-        showMessage("জন্মনিবন্ধন নম্বর ১০ থেকে ১৭ অঙ্কের হতে হবে", "error");
-        return;
-    }
-
-    if (!isValidDateInput(birthDate)) {
-        showMessage("জন্ম তারিখ YYYY-MM-DD অথবা DD/MM/YYYY ফরম্যাটে লিখুন", "error");
+        showMessage("Please enter both birth registration number and birth date.", "error");
         return;
     }
 
     displayRecord();
-    showMessage("তথ্য যাচাই করা হয়েছে", "success");
+    showMessage("Information verified successfully.", "success");
 }
 
 function displayRecord() {
+    const pdfUrl = encodeURI(demoRecord.pdf);
+    const previewUrl = encodeURI(demoRecord.preview);
+    const previewImage = document.getElementById("certificatePreview");
+    const pdfFallbackLink = document.getElementById("pdfFallbackLink");
+
+    if (previewImage) {
+        previewImage.setAttribute("src", previewUrl);
+    }
+
+    if (pdfFallbackLink) {
+        pdfFallbackLink.setAttribute("href", pdfUrl);
+    }
+
     document.getElementById("result").classList.remove("hidden");
 
     window.setTimeout(() => {
@@ -83,8 +89,4 @@ function clearMessage() {
     const messageBox = document.getElementById("message");
     messageBox.textContent = "";
     messageBox.classList.remove("error", "success");
-}
-
-function isValidDateInput(value) {
-    return /^\d{4}-\d{2}-\d{2}$/.test(value) || /^\d{2}\/\d{2}\/\d{4}$/.test(value);
 }

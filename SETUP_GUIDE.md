@@ -19,7 +19,7 @@ Birth-Certificate-Check/
 ├── 📁 Image/                  # Your certificate images folder
 │   ├── Birth-1.PNG            # Certificate image (shows on search)
 │   ├── Birth-C.PNG            # Alternative certificate image
-│   └── PDF.pdf                # Supporting document
+│   └── Untitled document (1).pdf # Supporting document
 │
 ├── 📚 README.md               # Full documentation
 ├── 🚀 DEPLOYMENT_GUIDE.md     # How to deploy to internet (FREE)
