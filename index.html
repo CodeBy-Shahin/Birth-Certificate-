@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জন্মনিবন্ধন যাচাই</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="portal-shell">
+        <header class="portal-header">
+            <a href="#" class="logo-link" aria-label="DSCC home">
+                <img src="Image/logo-color.svg" alt="DSCC" class="dscc-logo">
+            </a>
+            <button class="menu-toggle" type="button" aria-label="মেন্যু">☰</button>
+        </header>
+
+        <nav class="top-nav" aria-label="প্রধান নেভিগেশন">
+            <a href="#">হোম</a>
+            <a href="#">জন্ম নিবন্ধন</a>
+            <a href="#">মৃত্যু নিবন্ধন</a>
+            <a href="#">অনলাইন পেমেন্ট</a>
+            <a href="#" class="active">অনলাইন যাচাই</a>
+        </nav>
+
+        <main class="portal-layout">
+            <aside class="side-menu" aria-label="মেন্যু">
+                <h2>মেন্যু</h2>
+                <a href="#">জন্ম নিবন্ধন আবেদন</a>
+                <a href="#">জন্ম নিবন্ধন আবেদনপত্র প্রিন্ট</a>
+                <a href="#">আবেদনের বর্তমান অবস্থা</a>
+                <a href="#">জন্ম নিবন্ধন সনদ পুনঃ মুদ্রণ</a>
+                <a href="#" class="selected">জন্ম নিবন্ধন যাচাই</a>
+                <a href="#">মৃত্যু নিবন্ধন যাচাই</a>
+            </aside>
+
+            <section class="content-panel">
+                <form id="searchForm" class="verify-box" autocomplete="off">
+                    <h1>জন্মনিবন্ধন যাচাই করুন</h1>
+                    <div class="form-row">
+                        <label for="registrationNumber">জন্মনিবন্ধন নম্বর <span>*</span></label>
+                        <input type="text" id="registrationNumber" name="registrationNumber" inputmode="numeric" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="birthNumber">জন্ম তারিখ <span>*</span></label>
+                        <input type="text" id="birthNumber" name="birthNumber" placeholder="YYYY-MM-DD" required>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" class="verify-btn">যাচাই করুন</button>
+                        <button type="button" class="reset-btn" id="clearBtnForm">রিসেট</button>
+                    </div>
+                </form>
+
+                <div id="message" class="message" role="status"></div>
+
+                <section id="result" class="pdf-wrapper hidden" aria-live="polite">
+                    <div class="record-actions">
+                        <button type="button" id="downloadBtn">PDF খুলুন</button>
+                        <button type="button" id="closeBtn">×</button>
+                    </div>
+
+                    <div class="pdf-card">
+                        <h2>জাতীয় পরিচয়পত্র তথ্য</h2>
+                        <object data="Image/PDF.pdf" type="application/pdf" class="pdf-viewer">
+                            <iframe src="Image/PDF.pdf" title="NID PDF" class="pdf-viewer"></iframe>
+                        </object>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <footer class="portal-footer">
+            <div>
+                <h3>গুরুত্বপূর্ণ লিঙ্ক সমূহ</h3>
+                <a href="https://dscc.gov.bd/">ঢাদসিক / DSCC</a>
+                <a href="https://bdris.gov.bd/">BDRIS</a>
+                <a href="#">প্রায়শই জিজ্ঞাসিত প্রশ্ন / FAQ’s</a>
+            </div>
+            <div>
+                <h3>যোগাযোগ</h3>
+                <p>নগর ভবন, ঢাকা - ১০০০, বাংলাদেশ</p>
+                <p>E-Mail: <a href="mailto:info@dscc.gov.bd">info@dscc.gov.bd</a></p>
+            </div>
+        </footer>
+        <p class="copyright">© ২০২৬, ঢাকা দক্ষিণ সিটি কর্পোরেশন, সর্বস্বত্ব সংরক্ষিত</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

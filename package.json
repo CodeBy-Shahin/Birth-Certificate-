@@ -1,0 +1,31 @@
+{
+  "name": "birth-certificate-check",
+  "version": "1.0.0",
+  "description": "Birth Certificate Verification System - A modern web application for searching and viewing birth certificates",
+  "main": "index.html",
+  "keywords": [
+    "birth certificate",
+    "verification",
+    "registration",
+    "government",
+    "search"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/Birth-Certificate-Check.git"
+  },
+  "homepage": "https://github.com/yourusername/Birth-Certificate-Check#readme",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "scripts": {
+    "start": "open index.html",
+    "build": "echo 'No build step required for static site'",
+    "test": "echo 'No tests configured'",
+    "deploy": "git push origin main"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}
